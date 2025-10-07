@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Lucky Number{% endblock %}
+
+{% block body %}
+    <div style="max-width:700px;margin:2rem auto;font-family:Arial,sans-serif;">
+        <h1>Your lucky number: <span style="padding:.25rem .5rem;background:#f3f3f3;border-radius:4px;">{{ number }}</span></h1>
+        <p>Random integer between 1 and {{ max }}.</p>
+
+        <form method="get" action="{{ path('lucky_number') }}">
+            <label for="max">Max value:</label>
+            <input id="max" name="max" type="number" min="1" value="{{ max }}">
+            <button type="submit">Generate</button>
+        </form>
+
+        <p style="margin-top:1rem;">
+            Try the JSON API: <a href="{{ path('api_lucky') }}">/api/lucky</a> — e.g. <code>/api/lucky?max=10</code>
+        </p>
+
+        <p><a href="{{ path('lucky_from_name') }}">Try deterministic number from name →</a></p>
+    </div>
+{% endblock %}

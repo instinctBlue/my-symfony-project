@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Lucky Number from Name{% endblock %}
+
+{% block body %}
+    <div style="max-width:700px;margin:2rem auto;font-family:Arial,sans-serif;">
+        <h1>Lucky number from your name</h1>
+
+        <form method="get" action="{{ path('lucky_from_name') }}">
+            <label for="name">Name:</label>
+            <input id="name" name="name" type="text" value="{{ name }}">
+            <label for="max">Max:</label>
+            <input id="max" name="max" type="number" min="1" value="{{ max }}">
+            <button type="submit">Get my number</button>
+        </form>
+
+        {% if number is not null %}
+            <p style="margin-top:1rem;">
+                <strong>{{ name }}</strong>'s deterministic lucky number is:
+                <span style="padding:.25rem .5rem;background:#f3f3f3;border-radius:4px;">{{ number }}</span> (1–{{ max }})
+            </p>
+        {% endif %}
+
+        <p><a href="{{ path('lucky_number') }}">Back to random lucky number</a></p>
+    </div>
+{% endblock %}
